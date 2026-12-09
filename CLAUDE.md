@@ -18,7 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `index.html` - the entire landing page: markup, JSON-LD `Person` schema, SEO/OG/Twitter meta, and an inline dark-mode script. Self-contained apart from `style.css`
 - `style.css` - light theme on `body`, dark theme via a `dark` class on `<html>` (selectors are `html.dark ...`). The toggle script adds/removes that class; there are no CSS custom properties, so a new colour must be added in both blocks
 - `db_dboard.html` - a standalone dashboard (see below), not linked from `index.html`
-- `assets/projects/` - project card icons: the real `audioflip.ico`, plus two SVGs drawn for the tray app and the extension, which ship no icon of their own. The three sites use their own favicon emoji inline instead
+- `assets/projects/` - project card icons: the real `audioflip.ico` and a copy of the recipes app's own `icon.svg` (`recipes.svg`), plus two SVGs drawn for the tray app and the extension, which ship no icon of their own. The three sites use their own favicon emoji inline instead
 - `assets/` - favicon only. `archive/assets/` holds superseded icons; treat it as dead storage
 - `sitemap.xml` currently lists only `/`. New public pages should be added there
 
@@ -30,7 +30,7 @@ The toggle script at the end of `<body>` reads that class back, flips it (and `c
 
 ## Projects section
 
-Seven cards below the links in `index.html`, each linking to a `pjcc` repo. Two things about it are load-bearing:
+Eight cards below the links in `index.html`, each linking to a `pjcc` repo. Two things about it are load-bearing:
 
 **Dates are baked in *and* fetched.** Each card carries `<time datetime="<full ISO>">` with the real commit date, so the cards are correct with JS off or when the GitHub API is rate-limited (60 req/hour per IP unauthenticated, and the page spends one per card). On load it fetches `/repos/pjcc/<repo>/commits?per_page=1` per card and overwrites the text; failures are swallowed so the baked date survives. The repo name comes from `data-repo`, so adding a project is markup-only. An optional `data-author="pjcc"` adds `&author=pjcc` to that card's fetch, so a repo with a scheduled bot committing to it (currently only `krill`, whose daily Actions run commits as `github-actions[bot]`) shows the last human commit instead; bake that card's date from the same filtered commit.
 
